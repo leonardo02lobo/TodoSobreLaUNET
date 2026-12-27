@@ -3,21 +3,23 @@ import Card from "../components/Card";
 import HeaderSection from "../components/HeaderSection";
 import Layout from "../layout/Layout.astro";
 import data from "./../data/Departamentos.json";
+
+const departamentosCompletos = data.filter(
+    (depa) =>
+        depa.jefe_departamento?.trim() &&
+        depa.dias_abre?.trim() &&
+        depa.horario?.trim() &&
+        depa.correo?.[0]?.trim()
+);
 ---
 
-<Layout title="Departamentos Académicos">
-    <section class="bg-linear-to-br from-slate-50 to-gray-100 py-16 px-4 relative overflow-hidden min-h-screen">
-        <div class="absolute inset-0 opacity-3">
-            <div class="absolute top-0 left-0 w-72 h-72 bg-blue-100 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse-slow"></div>
-            <div class="absolute top-0 right-0 w-72 h-72 bg-cyan-100 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse-slow animation-delay-2000"></div>
-            <div class="absolute bottom-0 left-1/2 w-72 h-72 bg-indigo-100 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse-slow animation-delay-4000"></div>
-        </div>
-
-        <div class="relative max-w-7xl mx-auto">
+<Layout title="Departamentos Académicos — CEII UNET">
+    <section class="bg-slate-50 ceii-grid-bg py-16 px-4 min-h-screen">
+        <div class="max-w-7xl mx-auto">
             <HeaderSection
                 title="Departamentos"
                 subTitle="Académicos UNET"
-                description="Conoce todos los departamentos académicos, horarios de atención y información de contacto"
+                description="Consulta jefes de departamento, horarios de atención y copia el correo institucional con un clic."
             >
                 <svg
                     class="w-6 h-6 text-white"
@@ -33,18 +35,16 @@ import data from "./../data/Departamentos.json";
                     ></path>
                 </svg>
             </HeaderSection>
-            
-            <div class="text-center mb-8">
-                <div class="inline-flex items-center gap-2 bg-white px-6 py-3 rounded-full shadow-lg border border-gray-100">
-                    <span class="text-gray-600">Total de</span>
-                    <span class="text-blue-600 font-bold text-lg">{data.length}</span>
-                    <span class="text-gray-600">departamentos</span>
+
+            <div class="mb-8 flex justify-start reveal-phase">
+                <div class="inline-flex items-center gap-2 bg-slate-900 text-slate-100 px-4 py-2.5 rounded-xl border border-emerald-500/30 font-mono text-sm">
+                    <span class="text-slate-400">total_departamentos:</span>
+                    <span class="text-emerald-400 font-bold">{departamentosCompletos.length}</span>
                 </div>
             </div>
 
-            <!-- Grid de Departamentos Responsive -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {data.map((depa) => (
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 reveal-phase">
+                {departamentosCompletos.map((depa) => (
                     <Card
                         title={depa.nombre}
                         content=""
@@ -53,38 +53,38 @@ import data from "./../data/Departamentos.json";
                         dias={depa.dias_abre}
                         correo={depa.correo[0]}
                         jefe_departamento={depa.jefe_departamento}
+                        client:load
                     />
                 ))}
             </div>
 
-            <!-- Información adicional -->
-            <div class="mt-12 bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+            <div class="mt-12 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs reveal-phase">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="space-y-4">
+                    <div class="space-y-3">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="w-10 h-10 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-center text-emerald-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                 </svg>
                             </div>
-                            <h3 class="text-xl font-bold text-gray-800">Horarios de Atención</h3>
+                            <h3 class="text-lg font-bold text-slate-900">Horarios de Atención</h3>
                         </div>
-                        <p class="text-gray-600 leading-relaxed">
-                            Los departamentos académicos atienden en horarios específicos. Verifica los días y horarios antes de realizar tu visita para una mejor atención.
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Los departamentos académicos atienden en horarios específicos. Verifica los días y horas antes de realizar tu visita.
                         </p>
                     </div>
-                    
-                    <div class="space-y-4">
+
+                    <div class="space-y-3">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <div class="w-10 h-10 bg-teal-50 border border-teal-200 rounded-xl flex items-center justify-center text-teal-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                                 </svg>
                             </div>
-                            <h3 class="text-xl font-bold text-gray-800">Contacto Directo</h3>
+                            <h3 class="text-lg font-bold text-slate-900">Contacto Directo</h3>
                         </div>
-                        <p class="text-gray-600 leading-relaxed">
-                            Utiliza los correos electrónicos proporcionados para comunicarte directamente con cada departamento y resolver tus inquietudes académicas.
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Usa el botón <span class="font-mono text-xs bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200">Copiar</span> en cada tarjeta para obtener el correo oficial al instante.
                         </p>
                     </div>
                 </div>
@@ -92,19 +92,3 @@ import data from "./../data/Departamentos.json";
         </div>
     </section>
 </Layout>
-
-<style>
-    @keyframes pulse-slow {
-        0%, 100% { opacity: 0.3; }
-        50% { opacity: 0.5; }
-    }
-    .animate-pulse-slow {
-        animation: pulse-slow 6s ease-in-out infinite;
-    }
-    .animation-delay-2000 {
-        animation-delay: 2s;
-    }
-    .animation-delay-4000 {
-        animation-delay: 4s;
-    }
-</style>

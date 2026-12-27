@@ -155,24 +155,24 @@ const Header = () => {
                     </div>
 
                     <div className="font-mono text-sm space-y-3">
-                      <div>
+                      <div className="phase-boot-line phase-boot-1">
                         <span className="text-emerald-400">ceii@unet.edu.ve:~$</span>{' '}
                         <span className="text-slate-100">status --system</span>
                       </div>
                       <div className="space-y-2 text-slate-300 pl-2 border-l border-emerald-500/30">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 phase-boot-line phase-boot-2">
                           <span className="text-emerald-400">✓</span>
                           <span>Sistema de representación estudiantil activo [2026]</span>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 phase-boot-line phase-boot-3">
                           <span className="text-emerald-400">✓</span>
                           <span>Conectando talento y promoviendo innovación tecnológica</span>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 phase-boot-line phase-boot-4">
                           <span className="text-emerald-400">✓</span>
                           <span>Plataforma de gestión y recursos estudiantiles</span>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 phase-boot-line phase-boot-5">
                           <span className="text-emerald-400">✓</span>
                           <span>Comunidad académica integrada UNET</span>
                         </div>
@@ -235,19 +235,6 @@ const Header = () => {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .terminal-window {
-          box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15), 0 0 0 1px rgba(16, 185, 129, 0.1);
-        }
-        @keyframes terminal-scan {
-          0% { transform: translateY(-100%); }
-          100% { transform: translateY(100vh); }
-        }
-        .animate-terminal-scan {
-          animation: terminal-scan 10s linear infinite;
-        }
-      `}</style>
     </header>
   );
 };

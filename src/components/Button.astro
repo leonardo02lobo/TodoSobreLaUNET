@@ -8,7 +8,10 @@ const { href, text } = Astro.props as Props;
 
 <a
     href={href}
-    class="bg-linear-to-r from-indigo-500 to-purple-500 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 hover:shadow-lg hover:transform hover:scale-105 inline-block"
+    class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-xl font-semibold text-sm transition-colors duration-200 shadow-sm shadow-emerald-600/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
 >
-    {text}
+    <span>{text}</span>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+    </svg>
 </a>
