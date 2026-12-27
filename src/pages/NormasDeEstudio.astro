@@ -5,33 +5,16 @@ import Layout from "../layout/Layout.astro";
 import data from "./../data/Documento.json";
 ---
 
-<Layout title="Normas de Estudio">
-    <section
-        class="bg-linear-to-br from-slate-50 to-gray-100 py-16 px-4 relative overflow-hidden min-h-screen"
-    >
-        <div class="absolute inset-0 opacity-3">
-            <div
-                class="absolute top-0 left-0 w-72 h-72 bg-indigo-100 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse-slow"
-            >
-            </div>
-            <div
-                class="absolute top-0 right-0 w-72 h-72 bg-purple-100 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse-slow animation-delay-2000"
-            >
-            </div>
-            <div
-                class="absolute bottom-0 left-1/2 w-72 h-72 bg-blue-100 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse-slow animation-delay-4000"
-            >
-            </div>
-        </div>
-
-        <div class="relative max-w-7xl mx-auto">
+<Layout title="Normas de Estudio — CEII UNET">
+    <section class="bg-slate-50 ceii-grid-bg py-16 px-4 min-h-screen">
+        <div class="max-w-7xl mx-auto">
             <HeaderSection
                 title="Normas de"
                 subTitle="Estudio UNET"
-                description="Conoce todas las regulaciones y normativas académicas de la Universidad Nacional Experimental del Táchira"
+                description="Conoce todas las regulaciones y normativas académicas de la Universidad Nacional Experimental del Táchira."
             >
                 <svg
-                    class="w-10 h-10 text-white"
+                    class="w-6 h-6 text-white"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -44,26 +27,41 @@ import data from "./../data/Documento.json";
                     ></path>
                 </svg>
             </HeaderSection>
-            <div class="text-center mb-8">
-                <div
-                    class="inline-flex items-center gap-2 bg-white px-6 py-3 rounded-full shadow-lg border border-gray-100"
-                >
-                    <span class="text-gray-600">Mostrando</span>
-                    <span
-                        class="text-indigo-600 font-bold text-lg"
-                        id="normCount">{data.length}</span
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-8 reveal-phase">
+                <div class="relative flex-1 max-w-md">
+                    <input
+                        id="searchInput"
+                        type="text"
+                        placeholder="Buscar normativa o palabra clave..."
+                        class="w-full px-5 py-3 pl-11 border border-slate-200 rounded-xl bg-white text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 outline-none shadow-xs"
+                    />
+                    <svg
+                        class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
                     >
-                    <span class="text-gray-600">normas de estudio</span>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+
+                <div class="inline-flex items-center gap-2 bg-slate-900 text-slate-100 px-4 py-2.5 rounded-xl border border-emerald-500/30 font-mono text-sm self-start sm:self-auto">
+                    <span class="text-slate-400">documentos:</span>
+                    <span class="text-emerald-400 font-bold" id="normCount">{data.length}</span>
                 </div>
             </div>
 
             <div
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 reveal-phase"
                 id="cardsContainer"
             >
                 {
-                    data.map((norma, index) => (
-                        <div class="norma-card" data-category="todas">
+                    data.map((norma) => (
+                        <div
+                            class="norma-card"
+                            data-search={`${norma.titulo} ${norma.descripcion}`.toLowerCase()}
+                        >
                             <Card
                                 title={norma.titulo}
                                 content={norma.descripcion}
@@ -79,91 +77,34 @@ import data from "./../data/Documento.json";
             </div>
 
             <div id="noResults" class="hidden text-center py-12">
-                <div
-                    class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100 max-w-md mx-auto"
-                >
-                    <div
-                        class="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4"
-                    >
-                        <svg
-                            class="w-8 h-8 text-gray-400"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                            ></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-800 mb-2">
+                <div class="bg-white rounded-2xl p-8 border border-slate-200 max-w-md mx-auto">
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">
                         No se encontraron normas
                     </h3>
-                    <p class="text-gray-600">
-                        Intenta con otros términos de búsqueda
+                    <p class="text-slate-600 text-sm">
+                        Intenta con otros términos de búsqueda.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <style>
-        @keyframes pulse-slow {
-            0%,
-            100% {
-                opacity: 0.3;
-            }
-            50% {
-                opacity: 0.5;
-            }
-        }
-        .animate-pulse-slow {
-            animation: pulse-slow 6s ease-in-out infinite;
-        }
-        .animation-delay-2000 {
-            animation-delay: 2s;
-        }
-        .animation-delay-4000 {
-            animation-delay: 4s;
-        }
-        .filter-active {
-            background: linear-gradient(135deg, #6366f1, #8b5cf6) !important;
-            color: white !important;
-        }
-        .norma-card {
-            transition: all 0.3s ease;
-        }
-        .norma-card.hidden {
-            display: none;
-        }
-    </style>
-
-    <script type="text/javascript">
-        document.addEventListener("DOMContentLoaded", function () {
-            const searchInput = document.getElementById("searchInput");
-            const filterButtons = document.querySelectorAll(".filter-btn");
-            const allFilterButton = document.querySelector(".filter-active");
-            const normaCards = document.querySelectorAll(".norma-card");
+    <script>
+        function initNormasFilter() {
+            const searchInput = document.getElementById("searchInput") as HTMLInputElement | null;
+            const normaCards = document.querySelectorAll<HTMLElement>(".norma-card");
             const normCount = document.getElementById("normCount");
             const noResults = document.getElementById("noResults");
 
+            if (!searchInput || !normCount || !noResults) return;
+
             function filterNormas() {
-                const searchTerm = searchInput.value.toLowerCase();
+                const searchTerm = searchInput!.value.toLowerCase().trim();
                 let visibleCount = 0;
 
                 normaCards.forEach((card) => {
-                    const title = card
-                        .querySelector("h2")
-                        .textContent.toLowerCase();
-                    const content = card
-                        .querySelector("p")
-                        .textContent.toLowerCase();
-                    const matchesSearch =
-                        title.includes(searchTerm) ||
-                        content.includes(searchTerm);
+                    const haystack = card.dataset.search || "";
+                    const matchesSearch = !searchTerm || haystack.includes(searchTerm);
 
                     if (matchesSearch) {
                         card.classList.remove("hidden");
@@ -173,40 +114,15 @@ import data from "./../data/Documento.json";
                     }
                 });
 
-                normCount.textContent = visibleCount;
-
-                if (visibleCount === 0) {
-                    noResults.classList.remove("hidden");
-                } else {
-                    noResults.classList.add("hidden");
-                }
+                normCount!.textContent = String(visibleCount);
+                noResults!.classList.toggle("hidden", visibleCount > 0);
             }
 
             searchInput.addEventListener("input", filterNormas);
+            normCount.textContent = String(normaCards.length);
+        }
 
-            filterButtons.forEach((button) => {
-                button.addEventListener("click", function () {
-                    filterButtons.forEach((btn) =>
-                        btn.classList.remove("filter-active"),
-                    );
-                    allFilterButton.classList.remove("filter-active");
-
-                    this.classList.add("filter-active");
-
-                    filterNormas();
-                });
-            });
-
-            allFilterButton.addEventListener("click", function () {
-                filterButtons.forEach((btn) =>
-                    btn.classList.remove("filter-active"),
-                );
-                this.classList.add("filter-active");
-                searchInput.value = "";
-                filterNormas();
-            });
-
-            normCount.textContent = normaCards.length;
-        });
+        document.addEventListener("DOMContentLoaded", initNormasFilter);
+        document.addEventListener("astro:page-load", initNormasFilter);
     </script>
 </Layout>

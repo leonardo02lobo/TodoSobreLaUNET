@@ -2,39 +2,68 @@
 interface Props {
     title: string;
     subTitle: string;
-    color: string;
+    color?: string;
     hasButton?: boolean;
-    ColorSVGUP: string;
-    ColorSVGDW: string;
-    href?:string;
-    textButton?:string;
+    ColorSVGUP?: string;
+    ColorSVGDW?: string;
+    href?: string;
+    textButton?: string;
 }
-const { title, subTitle, color, hasButton, ColorSVGUP, ColorSVGDW, href, textButton } =
+const { title, subTitle, hasButton, href, textButton, color = "emerald" } =
     Astro.props as Props;
+
+const accentMap: Record<string, { badge: string; border: string; btn: string }> = {
+    emerald: {
+        badge: "bg-emerald-600 text-white",
+        border: "hover:border-emerald-400",
+        btn: "bg-emerald-600 hover:bg-emerald-700 text-white",
+    },
+    teal: {
+        badge: "bg-teal-600 text-white",
+        border: "hover:border-teal-400",
+        btn: "bg-teal-600 hover:bg-teal-700 text-white",
+    },
+    cyan: {
+        badge: "bg-cyan-700 text-white",
+        border: "hover:border-cyan-400",
+        btn: "bg-cyan-700 hover:bg-cyan-800 text-white",
+    },
+    console: {
+        badge: "bg-slate-900 text-emerald-400 border border-emerald-500/30",
+        border: "hover:border-emerald-400",
+        btn: "bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-emerald-500/30",
+    },
+};
+
+const style = accentMap[color] ?? accentMap.emerald;
 ---
 
-<div
-    class={`bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300 group hover:border-${color}-200 text-center flex flex-col min-h-[400px]`}
+<article
+    class={`bg-white rounded-2xl p-7 border border-slate-200 ${style.border} transition-colors duration-200 flex flex-col min-h-[300px] shadow-xs reveal-phase`}
 >
-    <div
-        class={`w-16 h-16 bg-linear-to-br from-${ColorSVGUP}-500 to-${ColorSVGDW}-500 rounded-2xl flex items-center justify-center shadow-md mx-auto mb-6`}
-    >
-        <slot name="icon" />
+    <div class="flex items-center justify-between mb-5">
+        <div class={`w-12 h-12 ${style.badge} rounded-xl flex items-center justify-center shadow-xs`}>
+            <slot name="icon" />
+        </div>
+        <span class="font-mono text-xs text-slate-400">CEII // UNET</span>
     </div>
-    <h2 class="text-2xl font-bold text-gray-800 mb-4">{title}</h2>
-    <p class="text-gray-600 mb-6 leading-relaxed grow">
+    <h2 class="text-xl font-bold text-slate-900 mb-3">{title}</h2>
+    <p class="text-slate-600 mb-6 text-sm sm:text-base leading-relaxed grow">
         {subTitle}
     </p>
     {
-        hasButton && (
-            <div class="mt-auto">
+        hasButton && href && (
+            <div class="mt-auto pt-4 border-t border-slate-100">
                 <a
                     href={href}
-                    class={`inline-block bg-linear-to-r from-${ColorSVGUP}-500 to-${ColorSVGDW}-500 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:shadow-md hover:transform hover:scale-105 w-full`}
+                    class={`inline-flex items-center justify-center gap-2 ${style.btn} px-4 py-2.5 rounded-xl font-semibold text-sm transition-colors duration-200 w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600`}
                 >
-                    {textButton}
+                    <span>{textButton}</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
                 </a>
             </div>
         )
     }
-</div>
+</article>

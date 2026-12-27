@@ -4,22 +4,25 @@ import Button from "../components/Button.astro";
 import Card from "../components/Card";
 import HeaderSection from "../components/HeaderSection.jsx";
 import Main from "../components/Main.astro";
+import PerspectiveHub from "../components/PerspectiveHub.jsx";
 import Layout from "../layout/Layout.astro";
 import data from "./../data/Documento.json";
 ---
 
-<Layout>
+<Layout title="TodoSobreLaUNET — CEII UNET">
     <Main />
 
-    <section class="bg-white py-16 px-4">
+    <PerspectiveHub client:load />
+
+    <section class="bg-slate-50 ceii-grid-bg py-16 px-4">
         <div class="max-w-6xl mx-auto">
             <HeaderSection
                 title="¿Qué necesitas conocer sobre"
                 subTitle="la Universidad?"
-                description="Información esencial para tu trayectoria académica en la UNET."
+                description="Información esencial y normativa vigente para tu trayectoria académica en la UNET."
             >
                 <svg
-                    class="w-8 h-8 text-white"
+                    class="w-6 h-6 text-white"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -41,7 +44,8 @@ import data from "./../data/Documento.json";
                         d="M12 14v6l9-5m-9 5l-9-5m9 5l9-5"></path>
                 </svg>
             </HeaderSection>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 reveal-phase">
                 <Card
                     title={data[0].titulo}
                     content={data[0].descripcion}
@@ -71,29 +75,32 @@ import data from "./../data/Documento.json";
                 />
             </div>
 
-            <div class="text-center mb-16">
-                <Button href="/NormasDeEstudio" text="Ver más documentos" />
+            <div class="flex justify-center mb-16 reveal-phase">
+                <Button href="/NormasDeEstudio" text="Ver todos los documentos" />
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <div class="mb-8 reveal-phase">
+                <span class="font-mono text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                    ecosistema // recursos
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 tracking-tight">
+                    Recursos y beneficios <span class="text-emerald-600">estudiantiles</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <BenefitsLetter
                     title="Beca Estudiantil"
                     subTitle="Beneficio económico para estudiantes con buen rendimiento académico, destinado a apoyar su formación y desarrollo en la UNET."
-                    color="blue"
-                    ColorSVGUP="blue"
-                    ColorSVGDW="cyan"
+                    color="emerald"
                 >
                     <svg
                         slot="icon"
-                        class="w-8 h-8 text-white"
+                        class="w-6 h-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
                     >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M12 14l9-5-9-5-9 5 9 5z"></path>
                         <path
                             stroke-linecap="round"
                             stroke-linejoin="round"
@@ -110,16 +117,14 @@ import data from "./../data/Documento.json";
                 <BenefitsLetter
                     title="Beca Francia"
                     subTitle="Programa de becas para intercambios académicos en universidades francesas. Incluye control de estudios y gestión del carnet estudiantil internacional."
-                    color="red"
+                    color="teal"
                     hasButton={true}
-                    ColorSVGUP="red"
-                    ColorSVGDW="pink"
                     href="/BecaFrancia"
-                    textButton="Solicitar beca"
+                    textButton="Solicitar información"
                 >
                     <svg
                         slot="icon"
-                        class="w-8 h-8 text-white"
+                        class="w-6 h-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -128,31 +133,20 @@ import data from "./../data/Documento.json";
                             stroke-linecap="round"
                             stroke-linejoin="round"
                             stroke-width="2"
-                            d="M12 14l9-5-9-5-9 5 9 5z"></path>
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M12 14l9-5-9-5-9 5 9 5z"></path>
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M12 14v6l9-5m-9 5l-9-5m9 5l9-5"></path>
+                            d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"
+                        ></path>
                     </svg>
                 </BenefitsLetter>
 
                 <BenefitsLetter
                     title="Carnet Universitario"
-                    subTitle="Tu identificación oficial como estudiante UNET. Esencial para acceso a instalaciones, biblioteca, eventos universitarios y descuentos estudiantiles en diversos establecimientos."
-                    color="purple"
+                    subTitle="Tu identificación oficial como estudiante UNET. Esencial para acceso a instalaciones, biblioteca, eventos universitarios y descuentos estudiantiles."
+                    color="cyan"
                     hasButton={false}
-                    ColorSVGUP="purple"
-                    ColorSVGDW="pink"
                 >
                     <svg
                         slot="icon"
-                        class="w-8 h-8 text-white"
+                        class="w-6 h-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -165,21 +159,18 @@ import data from "./../data/Documento.json";
                         ></path>
                     </svg>
                 </BenefitsLetter>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
                 <BenefitsLetter
                     title="Pensum"
-                    subTitle="Descubre el plan completo de materias y tu trayectoria académica"
-                    color="green"
-                    ColorSVGUP="green"
-                    ColorSVGDW="emerald"
+                    subTitle="Descubre el plan completo de materias, unidades de crédito y tu trayectoria académica por semestre."
+                    color="console"
                     hasButton={true}
                     href="/Pensum"
-                    textButton="Conocer más sobre las materias"
+                    textButton="Explorar materias"
                 >
                     <svg
                         slot="icon"
-                        class="w-8 h-8 text-white"
+                        class="w-6 h-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -195,17 +186,15 @@ import data from "./../data/Documento.json";
 
                 <BenefitsLetter
                     title="Departamentos Académicos"
-                    subTitle="Descubre los departamentos académicos de las Carreras"
-                    color="blue"
-                    ColorSVGUP="blue"
-                    ColorSVGDW="cyan"
+                    subTitle="Consulta horarios, jefes de departamento y correos oficiales de contacto de la carrera."
+                    color="emerald"
                     hasButton={true}
                     href="/Departamentos"
-                    textButton="Conocer más sobre los departamentos"
+                    textButton="Ver departamentos"
                 >
                     <svg
                         slot="icon"
-                        class="w-8 h-8 text-white"
+                        class="w-6 h-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -221,17 +210,15 @@ import data from "./../data/Documento.json";
 
                 <BenefitsLetter
                     title="Beca y Correo Estudiantil"
-                    subTitle="Descubre sobre los beneficios de la beca y el correo estudiantil"
-                    color="purple"
-                    ColorSVGUP="purple"
-                    ColorSVGDW="pink"
+                    subTitle="Conoce cómo gestionar tu correo institucional y los beneficios estudiantiles disponibles."
+                    color="teal"
                     hasButton={true}
                     href="/BecaAndCorreo"
-                    textButton="Conocer más sobre beneficios"
+                    textButton="Ver beneficios"
                 >
                     <svg
                         slot="icon"
-                        class="w-8 h-8 text-white"
+                        class="w-6 h-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -247,25 +234,4 @@ import data from "./../data/Documento.json";
             </div>
         </div>
     </section>
-
-    <style>
-        @keyframes pulse-slow {
-            0%,
-            100% {
-                opacity: 0.3;
-            }
-            50% {
-                opacity: 0.5;
-            }
-        }
-        .animate-pulse-slow {
-            animation: pulse-slow 6s ease-in-out infinite;
-        }
-        .animation-delay-2000 {
-            animation-delay: 2s;
-        }
-        .animation-delay-4000 {
-            animation-delay: 4s;
-        }
-    </style>
 </Layout>
